@@ -42,10 +42,40 @@
 
         /* グラデーションの範囲を狭めて弱めにしたクラス */
         .blend-top-weak {
-            margin-top: -40px !important; /* 前の画像に40px分重ねる */
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 40px);
+            margin-top: -15px !important; /* 前の画像に15px分重ねる（さらに浅く） */
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15px);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 15px);
             position: relative;
+        }
+
+        /* 自動再生スライドショー用（交互にクロスフェード） */
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            cursor: pointer; /* タップで停止できることを示す */
+        }
+
+        .slideshow-container img {
+            width: 100%;
+            height: auto;
+            vertical-align: bottom;
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out; /* 1秒かけてフワッと切り替わる */
+        }
+
+        /* 1枚目だけ相対位置にして、コンテナの高さ（領域）を確保する */
+        .slideshow-container img:first-child {
+            position: relative;
+        }
+
+        /* 表示中の画像 */
+        .slideshow-container img.is-active {
+            opacity: 1;
+            z-index: 1;
         }
     </style>
 </head>
@@ -54,14 +84,102 @@
 <div class="lp-container">
     <img src="画像フォルダ/1.png" alt="1">
     <img src="画像フォルダ/2.png" alt="2" class="blend-top">
-    <img src="画像フォルダ/3.png" alt="3">
+    
+    <!-- 3枚目を削除しCTAに変更 -->
+    <!-- CTAのリンク先は href="" の中に記述してください -->
+    <a href="#"><img src="画像フォルダ/CTA.png" alt="CTA"></a>
+    
     <img src="画像フォルダ/4.png" alt="4">
     <img src="画像フォルダ/5.png" alt="5">
     <img src="画像フォルダ/6.png" alt="6">
     <img src="画像フォルダ/7.png" alt="7">
-    <img src="画像フォルダ/8.png" alt="8" class="blend-top-weak">
-    <img src="画像フォルダ/9.png" alt="9" class="blend-top-weak">
+    <img src="画像フォルダ/8（修正１）.png" alt="8" class="blend-top-weak">
+    <img src="画像フォルダ/9(修正１）.png" alt="9" class="blend-top-weak">
+    <img src="画像フォルダ/10.png" alt="10" class="blend-top-weak">
+    
+    <!-- 編集者用：ここに実績一覧のコードを追加してください -->
+    <div style="padding: 120px 0; background-color: #ffffff; text-align: center; color: #666; font-size: 18px; line-height: 1.5; font-weight: bold; border-top: 1px dashed #ccc; border-bottom: 1px dashed #ccc;">
+        【ここに実績一覧を表示】<br>
+        <span style="font-size: 12px; font-weight: normal;">※後ほどここにコードを追加します</span>
+    </div>
+    
+    <img src="画像フォルダ/12.png" alt="12">
+    <img src="画像フォルダ/13.png" alt="13">
+    <img src="画像フォルダ/14.png" alt="14" class="blend-top-weak">
+    
+    <!-- 14枚目の後のCTA -->
+    <a href="#"><img src="画像フォルダ/CTA.png" alt="CTA"></a>
+    
+    <img src="画像フォルダ/16.png" alt="16">
+    <!-- 17-1〜17-4の自動クロスフェード・スライドショー -->
+    <div class="slideshow-container" id="slideshow17">
+        <img src="画像フォルダ/17-1.png" alt="17-1" class="is-active">
+        <img src="画像フォルダ/17-2.png" alt="17-2">
+        <img src="画像フォルダ/17-3.png" alt="17-3">
+        <img src="画像フォルダ/17-4.png" alt="17-4">
+    </div>
+    
+    <img src="画像フォルダ/18.png" alt="18">
+    <img src="画像フォルダ/19.png" alt="19">
+    <img src="画像フォルダ/20.png" alt="20" class="blend-top-weak">
+    <img src="画像フォルダ/21.png" alt="21">
+    
+    <!-- 編集者用：ここに登録フォームのコードを追加してください -->
+    <div style="padding: 120px 0; background-color: #ffffff; text-align: center; color: #666; font-size: 18px; line-height: 1.5; font-weight: bold; border-top: 1px dashed #ccc; border-bottom: 1px dashed #ccc;">
+        【ここに登録フォームを表示】<br>
+        <span style="font-size: 12px; font-weight: normal;">※後ほどここにコードを追加します</span>
+    </div>
 </div>
+
+<script>
+    // スライドショーの自動切り替え＆タップ停止の処理
+    document.addEventListener("DOMContentLoaded", function() {
+        const slideshow = document.getElementById('slideshow17');
+        if (!slideshow) return;
+
+        const images = slideshow.querySelectorAll('img');
+        let currentIndex = 0;
+        let intervalId = null;
+        let isPlaying = true; // 再生中かどうかのフラグ
+
+        function nextSlide() {
+            // 現在の画像を非表示
+            images[currentIndex].classList.remove('is-active');
+            // 次の画像のインデックスを計算
+            currentIndex = (currentIndex + 1) % images.length;
+            // 次の画像を表示
+            images[currentIndex].classList.add('is-active');
+        }
+
+        function startSlide() {
+            if (!intervalId) {
+                intervalId = setInterval(nextSlide, 2500); // 2.5秒ごとに切り替え
+            }
+        }
+
+        function stopSlide() {
+            if (intervalId) {
+                clearInterval(intervalId);
+                intervalId = null;
+            }
+        }
+
+        // 読み込み時に自動再生スタート
+        startSlide();
+
+        // スライドショー全体をタップ（クリック）した時の処理
+        slideshow.addEventListener('click', function() {
+            if (isPlaying) {
+                stopSlide(); // タップで止める
+                isPlaying = false;
+            } else {
+                startSlide(); // もう一度タップで再開させる
+                isPlaying = true;
+                nextSlide(); // 再開時にすぐに次の画像へ
+            }
+        });
+    });
+</script>
 
 </body>
 </html>
