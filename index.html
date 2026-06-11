@@ -77,39 +77,6 @@
             opacity: 1;
             z-index: 1;
         }
-
-        /* プルダウン（アコーディオン）用のスタイル */
-        .pull-down-section {
-            background-color: #ffffff;
-            border-bottom: 1px solid #eee;
-        }
-
-        .pull-down-summary {
-            background-color: #28a745; /* 鮮やかな緑色 */
-            padding: 20px;
-            font-size: 18px;
-            font-weight: bold;
-            color: #ffffff; /* 背景が緑なので文字は白に */
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            list-style: none; /* デフォルトの三角形を消す */
-        }
-
-        .pull-down-summary::-webkit-details-marker {
-            display: none; /* Safari向けデフォルトアイコン非表示 */
-        }
-
-        .pull-down-icon {
-            font-size: 14px;
-            transition: transform 0.3s ease;
-        }
-
-        /* 開いた時にアイコンを回転させる */
-        .pull-down-section[open] .pull-down-icon {
-            transform: rotate(180deg);
-        }
     </style>
 </head>
 <body>
@@ -122,6 +89,7 @@
     <!-- CTAのリンク先は href="" の中に記述してください -->
     <a href="#"><img src="画像フォルダ/CTA.png" alt="CTA"></a>
     
+    <img src="画像フォルダ/23.png" alt="23">
     <img src="画像フォルダ/4.png" alt="4">
     <img src="画像フォルダ/5.png" alt="5">
     <img src="画像フォルダ/6.png" alt="6">
@@ -163,14 +131,6 @@
         <span style="font-size: 12px; font-weight: normal;">※後ほどここにコードを追加します</span>
     </div>
     
-    <!-- プルダウン形式で画像を表示 -->
-    <details class="pull-down-section">
-        <summary class="pull-down-summary">
-            詳しく知りたい方へ
-            <span class="pull-down-icon">▼</span>
-        </summary>
-        <img src="画像フォルダ/23.png" alt="23">
-    </details>
 </div>
 
 <script>
