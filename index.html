@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Landing Page</title>
+    <style>
+        /* ブラウザデフォルトの余白をリセット */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5; /* PC等で見た時の外側の背景色 */
+        }
+
+        /* 携帯（スマホ）の画角に合わせるためのコンテナ */
+        .lp-container {
+            width: 100%;
+            max-width: 500px; /* スマホサイズの最大幅。PCではこの幅で中央に表示されます */
+            margin: 0 auto;   /* 画面の中央に配置 */
+            background-color: #ffffff; /* LP本体の背景色 */
+            min-height: 100vh;
+            font-size: 0;      /* 画像間の隙間を完全に防ぐ */
+            line-height: 0;    /* 画像間の隙間を完全に防ぐ */
+        }
+
+        /* LP内の画像に対する共通設定：横幅いっぱい、縦横比を維持、画像間の隙間をなくす */
+        .lp-container img {
+            width: 100%;
+            height: auto;
+            vertical-align: bottom;
+            display: block;
+            margin-top: -1px; /* ブラウザ特有の1pxの隙間（白い線）を消すためにわずかに重ねる */
+        }
+
+        /* 画像同士の境界線をグラデーションで自然に繋ぐためのクラス */
+        .blend-top {
+            margin-top: -100px !important; /* 前の画像に100px分重ねる */
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100px);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 100px);
+            position: relative;
+        }
+
+        /* グラデーションの範囲を狭めて弱めにしたクラス */
+        .blend-top-weak {
+            margin-top: -40px !important; /* 前の画像に40px分重ねる */
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 40px);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 40px);
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+<div class="lp-container">
+    <img src="画像フォルダ/1.png" alt="1">
+    <img src="画像フォルダ/2.png" alt="2" class="blend-top">
+    <img src="画像フォルダ/3.png" alt="3">
+    <img src="画像フォルダ/4.png" alt="4">
+    <img src="画像フォルダ/5.png" alt="5">
+    <img src="画像フォルダ/6.png" alt="6">
+    <img src="画像フォルダ/7.png" alt="7">
+    <img src="画像フォルダ/8.png" alt="8" class="blend-top-weak">
+    <img src="画像フォルダ/9.png" alt="9" class="blend-top-weak">
+</div>
+
+</body>
+</html>
